@@ -606,3 +606,37 @@
     font-size: 0.78rem;
   }
 }
+
+/* Selected package confirmation banner above contact form */
+.selected-pkg-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 640px;
+  margin: 0 auto var(--spacing-md);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(200, 169, 110, 0.45);
+  background: rgba(200, 169, 110, 0.08);
+  color: var(--fg);
+  font-size: 0.9rem;
+}
+
+.selected-pkg-text strong {
+  color: var(--accent);
+  margin-inline-start: 0.25rem;
+}
+
+.selected-pkg-change {
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.selected-pkg-change:hover {
+  color: var(--accent-hover);
+}
