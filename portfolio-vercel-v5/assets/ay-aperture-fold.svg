@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-label="Aperture Fold (AY)">
+  <!-- Architectural folded A with golden-ratio aperture negative cut forming Y -->
+  <path d="M32 7L54 53H43.5L32 27.5L20.5 53H10L32 7Z" fill="#D4AF6A" />
+  <path d="M32 7L43.5 53H37.2L32 39.2L26.8 53H20.5L32 7Z" fill="#E6CCA0" opacity="0.88" />
+  <!-- Negative-space Y carve & golden-ratio registration accent -->
+  <path d="M25.5 29L32 38.5L38.5 29" stroke="#141517" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter" />
+  <line x1="32" y1="38.5" x2="32" y2="53" stroke="#141517" stroke-width="3.2" stroke-linecap="square" />
+  <circle cx="32" cy="15.5" r="2.2" fill="#F4F1EA" />
+</svg>
