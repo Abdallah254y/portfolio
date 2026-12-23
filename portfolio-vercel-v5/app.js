@@ -49,6 +49,8 @@ const translations = {
         form_submit: "Send Project Brief", contact_btn_wa: "Start a Conversation",
         footer_text: "Abdallah Yasser — Brand Identity & UI/UX Designer, Cairo, Egypt", footer_behance: "Behance", footer_whatsapp: "WhatsApp", footer_email: "ab2542001ya@gmail.com",
         copy: "Copy", copied: "Copied ✓"
+      selected_pkg_label: "Selected package:",
+        selected_pkg_change: "Change",
       },
       ar: {
       brand_name: "عبد الله ياسر",
@@ -100,7 +102,9 @@ const translations = {
         form_submit: "إرسال ملخص المشروع", contact_btn_wa: "ابدأ محادثة واتساب",
         footer_text: "عبد الله ياسر — مصمم هويات بصرية وواجهات مستخدم، القاهرة، مصر", footer_behance: "بيهانس", footer_whatsapp: "واتساب", footer_email: "ab2542001ya@gmail.com",
         copy: "نسخ", copied: "تم النسخ ✓"
-      }
+        selected_pkg_label: "الباقة المختارة:",
+        selected_pkg_change: "تغيير",    
+}
     };
 
     const langToggleBtn = document.getElementById('lang-toggle');
@@ -122,6 +126,10 @@ const translations = {
     }
 
     function setLanguage(lang) {
+          syncWorkOrderByLang(lang);
+          if (typeof syncSelectedPackageBanner === 'function') {
+        syncSelectedPackageBanner();
+      }
       try { localStorage.setItem('portfolio_lang', lang); } catch (_) {}
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -325,3 +333,46 @@ const translations = {
       }, { rootMargin: '-35% 0px -55% 0px' });
       sections.forEach(sec => navObserver.observe(sec));
     }
+
+// Selected package banner + smart focus on #name
+    const packageSelectEl = document.getElementById('package');
+    const selectedPkgBanner = document.getElementById('selected-package-banner');
+    const selectedPkgValue = document.getElementById('selected-package-value');
+
+    function syncSelectedPackageBanner() {
+      if (!packageSelectEl || !selectedPkgBanner || !selectedPkgValue) return;
+      const selectedOption = packageSelectEl.selectedOptions?.[0];
+      const hasPackage = Boolean(packageSelectEl.value && selectedOption && !selectedOption.disabled);
+      selectedPkgBanner.hidden = !hasPackage;
+      if (hasPackage) {
+        selectedPkgValue.textContent = selectedOption.textContent.trim();
+      }
+    }
+
+    packageSelectEl?.addEventListener('change', syncSelectedPackageBanner);
+
+    document.querySelectorAll('.package-card .package-cta').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        const card = this.closest('.package-card');
+        const pkgName = card?.getAttribute('data-package-name') || this.getAttribute('data-package');
+        const form = document.getElementById('contact-form');
+        const nameInput = document.getElementById('name');
+
+        if (pkgName && packageSelectEl) {
+          packageSelectEl.value = pkgName;
+          packageSelectEl.classList.add('pkg-highlight');
+          syncSelectedPackageBanner();
+          setTimeout(() => packageSelectEl.classList.remove('pkg-highlight'), 1400);
+        }
+        if (form) {
+          e.preventDefault();
+          form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => {
+            nameInput?.focus({ preventScroll: true });
+          }, 350);
+        }
+      });
+    });
+
+    // Sync banner once on initial load in case a package is already selected
+    syncSelectedPackageBanner();
