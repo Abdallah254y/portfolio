@@ -323,6 +323,14 @@
       <h2 id="contact-title" data-i18n="contact_title">Let's Create Something Together</h2>
       <p data-i18n="contact_subtitle">Ready to discuss your project? I'm available for freelance and studio partnerships worldwide.</p>
 
+      <div id="selected-package-banner" class="selected-pkg-banner" hidden aria-live="polite">
+        <span class="selected-pkg-text">
+          <span data-i18n="selected_pkg_label">Selected package:</span>
+          <strong id="selected-package-value"></strong>
+        </span>
+        <a href="#packages" class="selected-pkg-change" data-i18n="selected_pkg_change">Change</a>
+      </div>
+      
       <form id="contact-form" class="contact-form" action="https://formspree.io/f/mbgypggw" method="POST" novalidate>
         <input type="hidden" name="language" id="form-lang" value="en">
         <div class="sr-only" aria-hidden="true">
